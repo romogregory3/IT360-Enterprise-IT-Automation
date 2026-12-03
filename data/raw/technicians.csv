@@ -1,0 +1,21 @@
+Technician_ID,Technician_Name,Department_ID,Facility_ID,Specialization,Years_of_Experience,Max_Support_Tier,Max_Concurrent_Tickets,Employment_Status
+1,Allison Hill,1,1,Software Support,2,1,8,Active
+2,Noah Rhodes,1,1,Systems Admin,7,2,5,Active
+3,Angie Henderson,1,3,Systems Admin,2,1,8,Active
+4,Daniel Wagner,1,2,Systems Admin,6,2,5,Active
+5,Cristian Santos,1,2,Cybersecurity,14,2,5,Active
+6,Connie Lawrence,1,2,ERP Support,6,3,3,Active
+7,Abigail Shaffer,1,1,Software Support,10,2,5,Active
+8,Gina Moore,1,5,ERP Support,5,2,5,Active
+9,Gabrielle Davis,1,1,Cybersecurity,13,1,8,Active
+10,Ryan Munoz,1,5,Network Support,1,2,5,Active
+11,Monica Herrera,1,4,Hardware Support,12,1,8,Active
+12,Jamie Arnold,1,1,Software Support,8,3,3,Active
+13,Lisa Hensley,1,1,Systems Admin,9,2,5,Active
+14,Michele Williams,1,1,ERP Support,2,3,3,Active
+15,Dylan Miller,1,2,Network Support,15,2,5,Active
+16,Brian Ramirez,1,2,Network Support,7,1,8,Active
+17,Holly Wood,1,5,Software Support,2,3,3,Active
+18,Derek Zuniga,1,5,Software Support,9,3,3,Active
+19,Lisa Jackson,1,1,Network Support,5,1,8,Active
+20,Carla Gray,1,5,Hardware Support,14,1,8,Active

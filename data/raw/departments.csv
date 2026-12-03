@@ -1,0 +1,9 @@
+Department_ID,Department_Name,Facility_ID
+1,Information Technology,1
+2,Finance,1
+3,Human Resources,1
+4,Procurement,1
+5,Manufacturing,2
+6,Quality Assurance,3
+7,Logistics,4
+8,Warehouse Operations,5
