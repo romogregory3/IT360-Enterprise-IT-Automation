@@ -8,7 +8,6 @@ from datetime import datetime, timedelta
 # =====================================
 # Simulation Configuration
 # =====================================
-
 fake = Faker()
 
 Faker.seed(42)
@@ -26,7 +25,6 @@ output_dir = (
 # =====================================
 # Load Existing Enterprise Datasets
 # =====================================
-
 df_facilities = pd.read_csv(
     output_dir / "facilities.csv"
 )
@@ -55,7 +53,6 @@ df_employees["Hire_Date"] = pd.to_datetime(df_employees["Hire_Date"])
 df_employees["Termination_Date"] = pd.to_datetime(df_employees["Termination_Date"])
 df_assets["Purchase_Date"] = pd.to_datetime(df_assets["Purchase_Date"])
 df_assets["Warranty_Expiration"] = pd.to_datetime(df_assets["Warranty_Expiration"])
-
 
 # =====================================
 # Issue-to-Asset Compatibility Rules
@@ -101,9 +98,7 @@ print("All compatibility asset types are valid:",
       compatibility_asset_types.issubset(
           valid_asset_types
       ))
-print(df_employees.dtypes)
 print("\n")
-print(df_assets.dtypes)
 print("All required issues have compatibility rules:",
       required_issue_ids == compatibility_issue_ids)
 
@@ -130,13 +125,21 @@ print("Planned ticket volume:",
 # =====================================
 # Ticket Generation Configuration
 # =====================================
-
 test_ticket_count = 100
 
 ticket_start_date = simulation_date - timedelta(
     days=365
 )
 tickets = []
+
+# =====================================
+# Initialize Technician Workloads
+# =====================================
+technician_workloads = {}
+
+for technician_id in df_technicians["Technician_ID"]:
+
+    technician_workloads[technician_id] = 0
 
 # =====================================
 # Select Eligible Employee
@@ -329,17 +332,16 @@ def determine_business_impact(issue):
     issue_id = issue["Issue_Type_ID"]
 
     if issue_id in [2, 6, 9, 16, 26, 27]:
-
         profile = "Individual"
 
-    if issue_id in [13,15,28,30]:
+    elif issue_id in [13,15,28,30]:
         profile = "Infrastructure"
 
-    if issue_id in [23,25]:
+    elif issue_id in [23,25]:
         profile = "Security"
 
-    if "profile" not in locals():
-        profile = "General"
+    else: profile = "General"
+
     business_impact = random.choices(
         impact_levels,
         weights=impact_weights[profile],
@@ -377,6 +379,155 @@ def determine_urgency(business_impact):
 
     return urgency
 
+# =====================================
+# Automated Technician Selection
+# =====================================
+def select_technician(issue, facility_id, technician_workloads):
+
+    required_specialization = issue[
+        "Required_Specialization"
+    ]
+
+    required_tier = issue[
+        "Required_Support_Tier"
+    ]
+
+    local_technicians = df_technicians[
+        (df_technicians["Facility_ID"] == facility_id)
+        &
+        (df_technicians["Employment_Status"] == "Active")
+    ]
+    if local_technicians.empty:
+        return None, "No Local Technician"
+
+    matching_technicians = local_technicians[
+        local_technicians["Specialization"] == required_specialization
+    ]
+    if matching_technicians.empty:
+        return None, "No Matching Specialization"
+
+    qualified_technicians = matching_technicians[
+        matching_technicians["Max_Support_Tier"] >= required_tier
+    ].copy()
+    if qualified_technicians.empty:
+        return None, "Insufficient Support Tier"
+
+    qualified_technicians["Current_Workload"] = (
+        qualified_technicians["Technician_ID"]
+        .map(technician_workloads)
+        .fillna(0)
+    )
+
+    available_technicians = qualified_technicians[
+        qualified_technicians["Current_Workload"] 
+        < 
+        qualified_technicians["Max_Concurrent_Tickets"]
+    ]
+
+    if available_technicians.empty:
+        return None, "Capacity Reached"
+
+    ranked_technicians = available_technicians.sort_values(
+        by=[
+            "Max_Support_Tier",
+            "Current_Workload",
+            "Technician_ID"
+        ],
+        ascending=[True, True, True]
+    )
+
+    selected_technician = ranked_technicians.iloc[0]
+
+    return selected_technician["Technician_ID"], "Assigned"
+test_issue = df_issue_types.loc[
+    df_issue_types["Issue_Type_ID"] == 26
+].iloc[0]
+
+test_facility_id = 3
+
+technician_id, assignment_result = select_technician(
+    test_issue,
+    test_facility_id,
+    technician_workloads
+)
+
+# =====================================
+# Ticket Queue Configuration
+# =====================================
+priority_rank = {
+    "P1": 1,
+    "P2": 2,
+    "P3": 3,
+    "P4": 4
+}
+
+# =====================================
+# Build Priority-Based Waiting Queue
+# =====================================
+def get_waiting_queue(tickets, current_time):
+
+    waiting_tickets = []
+
+    for ticket in tickets:
+
+        if (
+            ticket["Status"] == "Queued"
+            and ticket["Created_At"] <= current_time
+        ):
+
+            waiting_tickets.append(ticket)
+
+    ranked_queue = sorted(
+        waiting_tickets,
+        key=lambda ticket: (
+            priority_rank[ticket["Priority"]],
+            ticket["Created_At"],
+            ticket["Ticket_ID"]
+        )
+    )
+    return ranked_queue
+
+# =====================================
+# Process Waiting Ticket Queue
+# =====================================
+def process_waiting_queue(
+    tickets,
+    current_time,
+    technician_workloads
+):
+
+    waiting_queue = get_waiting_queue(
+        tickets,
+        current_time
+    )
+
+    for ticket in waiting_queue:
+
+        issue_id = ticket["Issue_Type_ID"]
+
+        # Retrieve the issue record
+        issue = df_issue_types.loc[
+            df_issue_types["Issue_Type_ID"] == issue_id
+        ].iloc[0]
+
+        # Attempt technician assignment
+        technician_id, assignment_result = select_technician(
+            issue,
+            ticket["Facility_ID"],
+            technician_workloads
+        )
+
+        # Record assignment outcome
+        ticket["Assignment_Result"] = assignment_result
+
+        if technician_id is not None:
+
+            ticket["Technician_ID"] = technician_id
+            ticket["Status"] = "Assigned"
+            ticket["Assigned_At"] = current_time
+            technician_workloads[technician_id] += 1
+
+    return technician_workloads
 
 # =====================================
 # Calculate Ticket Priority
@@ -441,15 +592,45 @@ for i in range(1, test_ticket_count + 1):
         "Created_At": ticket_date,
         "Business_Impact": business_impact,
         "Urgency": urgency,
-        "Priority": priority
+        "Priority": priority,
+        "Technician_ID": None,
+        "Status": "Queued",
+        "Assigned_At": None,
+        "Assignment_Result": "Pending"
     })
 
-df_tickets = pd.DataFrame(tickets)
+# =====================================
+# Execute Test Queue
+# =====================================
+current_time = simulation_date
 
+technician_workloads = {
+    technician_id: 0
+    for technician_id in df_technicians["Technician_ID"]
+}
+
+technician_workloads = process_waiting_queue(
+    tickets,
+    current_time,
+    technician_workloads
+)
+
+df_tickets = pd.DataFrame(tickets)
 df_tickets["Asset_ID"] = (
     df_tickets["Asset_ID"].astype("Int64")
 )
-
+df_tickets["Technician_ID"] = (
+    df_tickets["Technician_ID"].astype("Int64")
+)
+df_assets["Employee_ID"] = (
+    df_assets["Employee_ID"].astype("Int64")
+)
+df_assets["Department_ID"] = (
+    df_assets["Department_ID"].astype("Int64")
+)
+df_tickets["Assigned_At"] = pd.to_datetime(
+    df_tickets["Assigned_At"]
+)
 print(df_tickets.head(10))
 
 print("\nTotal test tickets:", len(df_tickets))
@@ -496,10 +677,9 @@ print("Valid ticket dates:",
       ).all())
 
 print("\nIssue Type Distribution:")
-
+print(df_tickets["Issue_Type_ID"].value_counts())
 print("\nAsset Distribution:")
 print(df_tickets["Asset_ID"].value_counts())
-print(df_tickets["Issue_Type_ID"].value_counts())
 
 # =====================================
 # Ticket Priority Validation
@@ -558,3 +738,110 @@ print(df_tickets["Urgency"].value_counts())
 print("\nPriority Distribution:")
 
 print(df_tickets["Priority"].value_counts().sort_index())
+
+# =====================================
+# Ticket Assignment Validation
+# =====================================
+assigned_tickets = df_tickets[
+    df_tickets["Status"] == "Assigned"
+]
+
+queued_tickets = df_tickets[
+    df_tickets["Status"] == "Queued"
+]
+
+print("\n--- Ticket Assignment Validation ---")
+
+print("Total tickets:", len(df_tickets))
+
+print("Assigned tickets:", len(assigned_tickets))
+
+print("Queued tickets:", len(queued_tickets))
+
+print("All tickets accounted for:",
+      len(assigned_tickets) + len(queued_tickets)
+      == len(df_tickets))
+
+print("Assigned tickets have technicians:",
+      assigned_tickets["Technician_ID"].notna().all())
+
+print("Queued tickets have no technicians:",
+      queued_tickets["Technician_ID"].isna().all())
+
+print("Valid technician IDs:",
+      assigned_tickets["Technician_ID"].isin(
+          df_technicians["Technician_ID"]
+      ).all())
+
+print("Assigned tickets have assignment dates:",
+      assigned_tickets["Assigned_At"].notna().all())
+
+print("Queued tickets have no assignment dates:",
+      queued_tickets["Assigned_At"].isna().all())
+
+print("Valid assignment dates:",
+      (
+          assigned_tickets["Assigned_At"]
+          >= assigned_tickets["Created_At"]
+      ).all())
+
+print("Assignment dates within simulation:",
+      (assigned_tickets["Assigned_At"]
+       <= simulation_date).all())
+
+print("No pending assignment results:",
+      (df_tickets["Assignment_Result"]
+       != "Pending").all())
+
+# =====================================
+# Technician Workload Validation
+# =====================================
+df_workloads = df_technicians[
+    [
+        "Technician_ID",
+        "Facility_ID",
+        "Max_Support_Tier",
+        "Max_Concurrent_Tickets"
+    ]
+].copy()
+
+df_workloads["Current_Workload"] = (
+    df_workloads["Technician_ID"]
+    .map(technician_workloads)
+    .fillna(0)
+)
+
+df_workloads["Available_Capacity"] = (
+    df_workloads["Max_Concurrent_Tickets"]
+    -
+    df_workloads["Current_Workload"]
+)
+
+print("\n--- Technician Workload Validation ---")
+
+print("No technician exceeds capacity:",
+      (
+          df_workloads["Current_Workload"]
+          <= df_workloads["Max_Concurrent_Tickets"]
+      ).all())
+
+print("Total workload matches assigned tickets:",
+      df_workloads["Current_Workload"].sum()
+      == len(assigned_tickets))
+
+print("\nTechnician Workload Distribution:")
+
+print(df_workloads.to_string(index=False))
+
+##############################################################
+print("\nTicket Status Distribution:")
+print(df_tickets["Status"].value_counts())
+
+print("\nAssignment Result Distribution:")
+print(df_tickets["Assignment_Result"].value_counts())
+
+print("\nQueued Tickets by Priority:")
+print(queued_tickets["Priority"].value_counts().sort_index())
+
+print("\nQueued Tickets by Facility:")
+print(queued_tickets["Facility_ID"].value_counts())
