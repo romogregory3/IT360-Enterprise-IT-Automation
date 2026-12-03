@@ -256,6 +256,15 @@ print(df_technicians.groupby(
     "Facility_ID"
 )["Max_Concurrent_Tickets"].sum())
 
+
+print("\n--- Technician Facility Coverage ---")
+technician_coverage = pd.crosstab(
+    df_technicians["Facility_ID"],
+    df_technicians["Specialization"]
+)
+print(technician_coverage.to_string())
+
+
 # =====================================
 # Generate Employees Dataset
 # =====================================
