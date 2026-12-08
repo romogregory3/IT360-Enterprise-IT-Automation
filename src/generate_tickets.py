@@ -539,6 +539,26 @@ def calculate_priority(business_impact, urgency):
     return priority
 
 # =====================================
+# SLA Configuration
+# =====================================
+
+sla_hours = {
+    "P1": 4,
+    "P2": 8,
+    "P3": 24,
+    "P4": 72
+}
+
+def calculate_sla_deadline(ticket_date, priority):
+
+    hours = sla_hours[priority]
+
+    deadline = ticket_date + timedelta(hours=hours)
+
+    return deadline
+
+
+# =====================================
 # Generate Test Support Tickets
 # =====================================
 for i in range(1, test_ticket_count + 1):
@@ -579,6 +599,7 @@ for i in range(1, test_ticket_count + 1):
     business_impact = determine_business_impact(issue)
     urgency = determine_urgency(business_impact)
     priority = calculate_priority(business_impact, urgency)
+    sla_deadline = calculate_sla_deadline(ticket_date, priority)
 
     ticket_id = len(tickets) + 1
     tickets.append({
@@ -596,7 +617,8 @@ for i in range(1, test_ticket_count + 1):
         "Technician_ID": None,
         "Status": "Queued",
         "Assigned_At": None,
-        "Assignment_Result": "Pending"
+        "Assignment_Result": "Pending",
+        "SLA_Deadline": sla_deadline
     })
 
 # =====================================
@@ -631,6 +653,16 @@ df_assets["Department_ID"] = (
 df_tickets["Assigned_At"] = pd.to_datetime(
     df_tickets["Assigned_At"]
 )
+df_tickets["SLA_Deadline"] = pd.to_datetime(
+    df_tickets["SLA_Deadline"]
+)
+
+df_tickets["SLA_Breached"] = (
+    (df_tickets["SLA_Deadline"] < simulation_date)
+    &
+    (df_tickets["Status"] != "Resolved")
+)
+
 print(df_tickets.head(10))
 
 print("\nTotal test tickets:", len(df_tickets))
@@ -680,6 +712,37 @@ print("\nIssue Type Distribution:")
 print(df_tickets["Issue_Type_ID"].value_counts())
 print("\nAsset Distribution:")
 print(df_tickets["Asset_ID"].value_counts())
+
+print("\n--- SLA Validation ---")
+
+print("All tickets have SLA deadlines:",
+      df_tickets["SLA_Deadline"].notna().all())
+
+print("Valid SLA deadlines:",
+      (
+          df_tickets["SLA_Deadline"] >
+          df_tickets["Created_At"]
+      ).all())
+
+print("Correct SLA duration:",
+      (
+          df_tickets["SLA_Deadline"] -
+          df_tickets["Created_At"]
+          ==
+          pd.to_timedelta(
+              df_tickets["Priority"].map(sla_hours),
+              unit="h"
+          )
+      ).all())
+
+print("\nSLA Breaches:",
+      df_tickets["SLA_Breached"].sum())
+
+print("\nSLA Breaches by Priority:")
+
+print(df_tickets.groupby(
+    "Priority"
+)["SLA_Breached"].sum())
 
 # =====================================
 # Ticket Priority Validation
@@ -845,3 +908,19 @@ print(queued_tickets["Priority"].value_counts().sort_index())
 
 print("\nQueued Tickets by Facility:")
 print(queued_tickets["Facility_ID"].value_counts())
+
+# =====================================
+# Export Ticket and Workload Datasets
+# =====================================
+
+df_tickets.to_csv(
+    output_dir / "tickets.csv",
+    index=False
+)
+
+df_workloads.to_csv(
+    output_dir / "technician_workloads.csv",
+    index=False
+)
+
+print("\nTicket and workload datasets exported successfully!")

@@ -1,0 +1,101 @@
+Ticket_ID,Ticket_Number,Employee_ID,Facility_ID,Issue_Type_ID,Asset_ID,Ticket_Description,Created_At,Business_Impact,Urgency,Priority,Technician_ID,Status,Assigned_At,Assignment_Result,SLA_Deadline,SLA_Breached
+1,INC-0000001,702,2,6,413,Software installation request,2026-08-07 07:53:22,Low,Low,P4,,Queued,,No Matching Specialization,2026-08-10 07:53:22,True
+2,INC-0000002,157,3,27,,Account locked,2026-01-14 05:40:49,Low,Medium,P3,3,Assigned,2026-12-01 23:59:59,Assigned,2026-01-15 05:40:49,True
+3,INC-0000003,622,2,5,405,Industrial computer failure,2025-12-11 17:07:00,Low,Low,P4,,Queued,,No Matching Specialization,2025-12-14 17:07:00,True
+4,INC-0000004,235,2,10,454,Operating system failure,2026-09-15 23:45:04,Low,Medium,P3,,Queued,,No Matching Specialization,2026-09-16 23:45:04,True
+5,INC-0000005,802,1,24,249,Endpoint security failure,2026-03-18 19:27:31,Low,Medium,P3,,Queued,,Insufficient Support Tier,2026-03-19 19:27:31,True
+6,INC-0000006,908,3,7,563,Application crashing,2026-03-07 02:33:26,Medium,Medium,P3,,Queued,,No Matching Specialization,2026-03-08 02:33:26,True
+7,INC-0000007,176,2,9,438,Microsoft Office activation,2026-02-26 16:28:28,Low,Low,P4,,Queued,,No Matching Specialization,2026-03-01 16:28:28,True
+8,INC-0000008,403,2,30,,Backup failure,2026-01-25 04:35:14,High,Medium,P2,,Queued,,Insufficient Support Tier,2026-01-25 12:35:14,True
+9,INC-0000009,45,2,26,,Password reset,2026-09-14 00:24:32,Low,Low,P4,4,Assigned,2026-12-01 23:59:59,Assigned,2026-09-17 00:24:32,True
+10,INC-0000010,424,2,5,399,Industrial computer failure,2026-01-10 19:19:26,Low,Medium,P3,,Queued,,No Matching Specialization,2026-01-11 19:19:26,True
+11,INC-0000011,971,5,29,,File permission request,2026-08-21 19:17:45,Low,Low,P4,,Queued,,No Matching Specialization,2026-08-24 19:17:45,True
+12,INC-0000012,75,4,2,27,Monitor not displaying,2026-09-15 15:31:24,Low,High,P3,11,Assigned,2026-12-01 23:59:59,Assigned,2026-09-16 15:31:24,True
+13,INC-0000013,930,5,9,548,Microsoft Office activation,2026-11-13 11:42:57,Low,Low,P4,17,Assigned,2026-12-01 23:59:59,Assigned,2026-11-16 11:42:57,True
+14,INC-0000014,700,4,30,,Backup failure,2026-07-01 19:11:03,High,High,P2,,Queued,,No Matching Specialization,2026-07-02 03:11:03,True
+15,INC-0000015,237,2,24,356,Endpoint security failure,2026-01-04 18:19:42,Medium,Medium,P3,5,Assigned,2026-12-01 23:59:59,Assigned,2026-01-05 18:19:42,True
+16,INC-0000016,78,2,22,361,Suspected malware infection,2026-07-19 07:47:19,Low,Low,P4,5,Assigned,2026-12-01 23:59:59,Assigned,2026-07-22 07:47:19,True
+17,INC-0000017,511,2,15,,Facility network outage,2026-05-14 20:35:46,High,Critical,P1,,Queued,,Insufficient Support Tier,2026-05-15 00:35:46,True
+18,INC-0000018,782,2,20,,SAP configuration error,2025-12-14 08:14:08,Low,Low,P4,,Queued,,Capacity Reached,2025-12-17 08:14:08,True
+19,INC-0000019,874,1,27,,Account locked,2025-12-13 13:43:47,Low,Medium,P3,2,Assigned,2026-12-01 23:59:59,Assigned,2025-12-14 13:43:47,True
+20,INC-0000020,911,2,13,651,Network switch failure,2026-01-07 09:18:09,High,Medium,P2,,Queued,,Insufficient Support Tier,2026-01-07 17:18:09,True
+21,INC-0000021,637,2,25,,Suspected data breach,2026-02-24 21:51:12,High,High,P2,,Queued,,Insufficient Support Tier,2026-02-25 05:51:12,True
+22,INC-0000022,445,4,24,139,Endpoint security failure,2026-03-02 08:33:23,Low,Low,P4,,Queued,,No Matching Specialization,2026-03-05 08:33:23,True
+23,INC-0000023,823,2,20,,SAP configuration error,2026-06-16 06:15:08,Low,Medium,P3,,Queued,,Capacity Reached,2026-06-17 06:15:08,True
+24,INC-0000024,468,2,21,,Suspicious email report,2026-07-23 19:13:15,Low,Low,P4,,Queued,,Capacity Reached,2026-07-26 19:13:15,True
+25,INC-0000025,158,2,19,,Invoice processing error,2025-12-12 07:19:58,Low,Medium,P3,6,Assigned,2026-12-01 23:59:59,Assigned,2025-12-13 07:19:58,True
+26,INC-0000026,947,1,6,297,Software installation request,2026-07-07 23:10:58,Low,Medium,P3,1,Assigned,2026-12-01 23:59:59,Assigned,2026-07-08 23:10:58,True
+27,INC-0000027,473,2,22,323,Suspected malware infection,2026-02-17 05:18:03,Low,Medium,P3,5,Assigned,2026-12-01 23:59:59,Assigned,2026-02-18 05:18:03,True
+28,INC-0000028,511,2,19,,Invoice processing error,2026-09-06 01:47:10,Low,Medium,P3,,Queued,,Capacity Reached,2026-09-07 01:47:10,True
+29,INC-0000029,12,2,24,346,Endpoint security failure,2026-08-11 09:21:42,Medium,Medium,P3,5,Assigned,2026-12-01 23:59:59,Assigned,2026-08-12 09:21:42,True
+30,INC-0000030,289,2,27,,Account locked,2026-08-31 08:49:20,Low,Low,P4,4,Assigned,2026-12-01 23:59:59,Assigned,2026-09-03 08:49:20,True
+31,INC-0000031,476,2,8,446,Windows update failure,2026-07-01 15:13:20,Low,Medium,P3,,Queued,,No Matching Specialization,2026-07-02 15:13:20,True
+32,INC-0000032,796,2,11,,Wi-Fi connectivity issue,2026-05-13 22:12:28,High,High,P2,16,Assigned,2026-12-01 23:59:59,Assigned,2026-05-14 06:12:28,True
+33,INC-0000033,570,2,6,435,Software installation request,2026-02-25 14:39:18,Low,Medium,P3,,Queued,,No Matching Specialization,2026-02-26 14:39:18,True
+34,INC-0000034,218,2,7,418,Application crashing,2026-05-25 10:55:53,Medium,Medium,P3,,Queued,,No Matching Specialization,2026-05-26 10:55:53,True
+35,INC-0000035,860,2,19,,Invoice processing error,2026-07-18 20:21:14,High,High,P2,6,Assigned,2026-12-01 23:59:59,Assigned,2026-07-19 04:21:14,True
+36,INC-0000036,547,2,1,331,Computer won't power on,2026-03-20 00:55:30,High,Critical,P1,,Queued,,No Matching Specialization,2026-03-20 04:55:30,True
+37,INC-0000037,905,2,28,642,Server failure,2026-10-12 08:26:18,Medium,Medium,P3,,Queued,,Insufficient Support Tier,2026-10-13 08:26:18,True
+38,INC-0000038,618,2,5,325,Industrial computer failure,2026-11-04 14:27:57,Medium,High,P2,,Queued,,No Matching Specialization,2026-11-04 22:27:57,True
+39,INC-0000039,866,5,19,,Invoice processing error,2025-12-04 12:34:21,Medium,Low,P3,8,Assigned,2026-12-01 23:59:59,Assigned,2025-12-05 12:34:21,True
+40,INC-0000040,518,2,20,,SAP configuration error,2026-09-22 16:35:49,Low,Medium,P3,,Queued,,Capacity Reached,2026-09-23 16:35:49,True
+41,INC-0000041,661,2,16,,SAP access request,2026-10-10 22:46:46,Low,High,P3,,Queued,,Capacity Reached,2026-10-11 22:46:46,True
+42,INC-0000042,851,2,26,,Password reset,2026-02-02 00:07:56,Low,Medium,P3,4,Assigned,2026-12-01 23:59:59,Assigned,2026-02-03 00:07:56,True
+43,INC-0000043,435,5,23,,Unauthorized account access,2026-08-30 03:07:49,Critical,Critical,P1,,Queued,,No Matching Specialization,2026-08-30 07:07:49,True
+44,INC-0000044,576,2,17,,Purchase order processing error,2026-05-15 03:03:05,Low,Low,P4,,Queued,,Capacity Reached,2026-05-18 03:03:05,True
+45,INC-0000045,374,3,7,565,Application crashing,2026-04-13 03:21:51,Low,Low,P4,,Queued,,No Matching Specialization,2026-04-16 03:21:51,True
+46,INC-0000046,791,2,23,,Unauthorized account access,2026-03-19 21:56:54,Medium,Low,P3,,Queued,,Insufficient Support Tier,2026-03-20 21:56:54,True
+47,INC-0000047,35,2,30,,Backup failure,2026-01-31 09:10:25,High,High,P2,,Queued,,Insufficient Support Tier,2026-01-31 17:10:25,True
+48,INC-0000048,313,1,24,99,Endpoint security failure,2026-02-23 14:52:09,Low,Low,P4,,Queued,,Insufficient Support Tier,2026-02-26 14:52:09,True
+49,INC-0000049,966,2,21,,Suspicious email report,2026-09-24 12:16:50,Low,Low,P4,,Queued,,Capacity Reached,2026-09-27 12:16:50,True
+50,INC-0000050,528,1,29,,File permission request,2026-04-11 17:17:17,Low,Low,P4,2,Assigned,2026-12-01 23:59:59,Assigned,2026-04-14 17:17:17,True
+51,INC-0000051,741,2,16,,SAP access request,2026-01-10 16:40:06,Low,Low,P4,,Queued,,Capacity Reached,2026-01-13 16:40:06,True
+52,INC-0000052,977,4,26,,Password reset,2026-01-07 00:27:13,Low,Medium,P3,,Queued,,No Matching Specialization,2026-01-08 00:27:13,True
+53,INC-0000053,716,2,6,415,Software installation request,2026-04-28 13:10:43,Low,Low,P4,,Queued,,No Matching Specialization,2026-05-01 13:10:43,True
+54,INC-0000054,974,5,4,504,Barcode scanner connectivity,2026-01-08 13:27:42,Low,Medium,P3,20,Assigned,2026-12-01 23:59:59,Assigned,2026-01-09 13:27:42,True
+55,INC-0000055,154,2,16,,SAP access request,2026-04-20 09:55:48,Low,Low,P4,,Queued,,Capacity Reached,2026-04-23 09:55:48,True
+56,INC-0000056,951,5,3,557,Printer paper jam,2026-10-27 03:13:11,Medium,High,P2,20,Assigned,2026-12-01 23:59:59,Assigned,2026-10-27 11:13:11,True
+57,INC-0000057,107,2,2,454,Monitor not displaying,2026-04-14 13:53:57,Low,High,P3,,Queued,,No Matching Specialization,2026-04-15 13:53:57,True
+58,INC-0000058,831,4,11,,Wi-Fi connectivity issue,2026-07-24 11:08:03,Low,Low,P4,,Queued,,No Matching Specialization,2026-07-27 11:08:03,True
+59,INC-0000059,239,2,30,,Backup failure,2026-03-14 17:30:46,High,Medium,P2,,Queued,,Insufficient Support Tier,2026-03-15 01:30:46,True
+60,INC-0000060,410,2,1,419,Computer won't power on,2026-10-11 10:58:49,Low,Medium,P3,,Queued,,No Matching Specialization,2026-10-12 10:58:49,True
+61,INC-0000061,515,2,12,,VPN connection failure,2025-12-18 20:59:13,Low,High,P3,15,Assigned,2026-12-01 23:59:59,Assigned,2025-12-19 20:59:13,True
+62,INC-0000062,860,2,20,,SAP configuration error,2026-09-11 09:35:34,Medium,Medium,P3,,Queued,,Capacity Reached,2026-09-12 09:35:34,True
+63,INC-0000063,209,4,12,,VPN connection failure,2026-05-29 10:08:59,Low,Low,P4,,Queued,,No Matching Specialization,2026-06-01 10:08:59,True
+64,INC-0000064,812,2,20,,SAP configuration error,2026-06-28 06:00:28,Low,Low,P4,,Queued,,Capacity Reached,2026-07-01 06:00:28,True
+65,INC-0000065,58,2,21,,Suspicious email report,2026-01-19 11:27:49,Low,High,P3,5,Assigned,2026-12-01 23:59:59,Assigned,2026-01-20 11:27:49,True
+66,INC-0000066,577,2,8,415,Windows update failure,2026-11-25 04:24:56,High,Medium,P2,,Queued,,No Matching Specialization,2026-11-25 12:24:56,True
+67,INC-0000067,206,2,5,399,Industrial computer failure,2026-04-28 00:11:45,Low,High,P3,,Queued,,No Matching Specialization,2026-04-29 00:11:45,True
+68,INC-0000068,456,4,6,141,Software installation request,2026-01-01 14:28:14,Low,Low,P4,,Queued,,No Matching Specialization,2026-01-04 14:28:14,True
+69,INC-0000069,89,3,17,,Purchase order processing error,2026-07-04 09:23:28,Medium,Medium,P3,,Queued,,No Matching Specialization,2026-07-05 09:23:28,True
+70,INC-0000070,350,4,11,,Wi-Fi connectivity issue,2026-03-25 20:37:09,Low,Medium,P3,,Queued,,No Matching Specialization,2026-03-26 20:37:09,True
+71,INC-0000071,257,2,11,,Wi-Fi connectivity issue,2026-10-20 02:36:41,Low,Medium,P3,16,Assigned,2026-12-01 23:59:59,Assigned,2026-10-21 02:36:41,True
+72,INC-0000072,329,2,17,,Purchase order processing error,2026-08-03 03:20:50,Low,Medium,P3,,Queued,,Capacity Reached,2026-08-04 03:20:50,True
+73,INC-0000073,79,1,1,29,Computer won't power on,2026-07-30 05:01:17,Low,Medium,P3,,Queued,,No Matching Specialization,2026-07-31 05:01:17,True
+74,INC-0000074,106,1,6,39,Software installation request,2026-11-10 21:00:29,Low,Low,P4,1,Assigned,2026-12-01 23:59:59,Assigned,2026-11-13 21:00:29,True
+75,INC-0000075,376,2,5,347,Industrial computer failure,2026-11-01 15:41:24,Low,Low,P4,,Queued,,No Matching Specialization,2026-11-04 15:41:24,True
+76,INC-0000076,926,2,20,,SAP configuration error,2026-04-21 10:40:56,Medium,Medium,P3,6,Assigned,2026-12-01 23:59:59,Assigned,2026-04-22 10:40:56,True
+77,INC-0000077,890,2,23,,Unauthorized account access,2026-07-14 05:18:42,High,High,P2,,Queued,,Insufficient Support Tier,2026-07-14 13:18:42,True
+78,INC-0000078,624,2,12,,VPN connection failure,2026-02-14 16:15:33,High,Medium,P2,15,Assigned,2026-12-01 23:59:59,Assigned,2026-02-15 00:15:33,True
+79,INC-0000079,962,5,6,539,Software installation request,2026-09-01 15:05:06,Low,Low,P4,18,Assigned,2026-12-01 23:59:59,Assigned,2026-09-04 15:05:06,True
+80,INC-0000080,629,2,7,398,Application crashing,2025-12-29 00:18:02,Low,Low,P4,,Queued,,No Matching Specialization,2026-01-01 00:18:02,True
+81,INC-0000081,388,5,8,546,Windows update failure,2025-12-19 19:06:50,Low,Low,P4,17,Assigned,2026-12-01 23:59:59,Assigned,2025-12-22 19:06:50,True
+82,INC-0000082,535,5,10,549,Operating system failure,2026-08-15 19:25:14,High,Medium,P2,17,Assigned,2026-12-01 23:59:59,Assigned,2026-08-16 03:25:14,True
+83,INC-0000083,711,1,16,,SAP access request,2026-02-28 12:09:56,Low,Low,P4,14,Assigned,2026-12-01 23:59:59,Assigned,2026-03-03 12:09:56,True
+84,INC-0000084,361,1,28,604,Server failure,2026-09-28 05:31:08,High,Medium,P2,,Queued,,Insufficient Support Tier,2026-09-28 13:31:08,True
+85,INC-0000085,828,1,26,,Password reset,2026-03-24 09:17:27,Low,Low,P4,13,Assigned,2026-12-01 23:59:59,Assigned,2026-03-27 09:17:27,True
+86,INC-0000086,12,2,6,417,Software installation request,2026-01-01 23:42:53,Low,Medium,P3,,Queued,,No Matching Specialization,2026-01-02 23:42:53,True
+87,INC-0000087,160,2,20,,SAP configuration error,2026-10-30 04:08:19,Low,Low,P4,,Queued,,Capacity Reached,2026-11-02 04:08:19,True
+88,INC-0000088,622,2,7,447,Application crashing,2026-03-02 09:46:04,Low,Low,P4,,Queued,,No Matching Specialization,2026-03-05 09:46:04,True
+89,INC-0000089,978,5,27,,Account locked,2026-11-03 12:12:46,Low,Low,P4,,Queued,,No Matching Specialization,2026-11-06 12:12:46,True
+90,INC-0000090,402,2,9,430,Microsoft Office activation,2026-01-10 05:24:04,Low,Low,P4,,Queued,,No Matching Specialization,2026-01-13 05:24:04,True
+91,INC-0000091,624,2,30,,Backup failure,2026-04-28 15:01:58,High,High,P2,,Queued,,Insufficient Support Tier,2026-04-28 23:01:58,True
+92,INC-0000092,174,2,10,443,Operating system failure,2026-03-19 22:54:05,Low,Medium,P3,,Queued,,No Matching Specialization,2026-03-20 22:54:05,True
+93,INC-0000093,196,5,30,,Backup failure,2026-05-27 02:05:24,High,Medium,P2,,Queued,,No Matching Specialization,2026-05-27 10:05:24,True
+94,INC-0000094,364,2,28,642,Server failure,2026-08-05 21:00:29,Critical,Critical,P1,,Queued,,Insufficient Support Tier,2026-08-06 01:00:29,True
+95,INC-0000095,882,5,9,539,Microsoft Office activation,2026-10-21 22:28:20,Low,Medium,P3,18,Assigned,2026-12-01 23:59:59,Assigned,2026-10-22 22:28:20,True
+96,INC-0000096,422,2,30,,Backup failure,2026-04-22 16:28:55,Low,Low,P4,,Queued,,Insufficient Support Tier,2026-04-25 16:28:55,True
+97,INC-0000097,224,2,29,,File permission request,2026-02-03 04:02:44,High,High,P2,4,Assigned,2026-12-01 23:59:59,Assigned,2026-02-03 12:02:44,True
+98,INC-0000098,912,2,28,641,Server failure,2026-04-24 18:20:11,Medium,Medium,P3,,Queued,,Insufficient Support Tier,2026-04-25 18:20:11,True
+99,INC-0000099,443,1,13,613,Network switch failure,2026-04-18 23:21:45,Critical,Critical,P1,,Queued,,Insufficient Support Tier,2026-04-19 03:21:45,True
+100,INC-0000100,313,1,14,,Slow network connection,2026-02-21 08:44:48,Low,Low,P4,,Queued,,Insufficient Support Tier,2026-02-24 08:44:48,True
